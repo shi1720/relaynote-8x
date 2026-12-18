@@ -1,0 +1,13 @@
+[
+  ["Maya Chen", "Samantha", "Let's start with the customer rollout. We need a date, a clear launch gate, and a plan if onboarding slips."],
+  ["Leo Park", "Daniel", "The new onboarding is at eighty-eight percent completion in the pilot. The sticking point is the workspace invite step on mobile."],
+  ["Priya Shah", "Karen", "Support can cover the pilot on Tuesday. A full rollout that day would overlap with the billing migration, and we only have one escalation lead."],
+  ["Maya Chen", "Samantha", "Decision: start with ten percent of new workspaces on Tuesday. We’ll hold the wider rollout until completion reaches ninety percent across two consecutive days."],
+  ["Leo Park", "Daniel", "I’ll ship the mobile invite fix by Monday at noon and add the invite error rate to the rollout dashboard."],
+  ["Nora Ellis", "Moira", "I’ll own the go or no-go review on Thursday. The dashboard will show completion, invite errors, and the number of new workspaces in the cohort."],
+  ["Priya Shah", "Karen", "If invite errors rise above two percent for thirty minutes, pause the rollout. I’ll update the on-call runbook before Tuesday morning."],
+  ["Maya Chen", "Samantha", "Agreed. Keep the old onboarding available behind the feature flag through Thursday, so we can roll back without a deploy."],
+  ["Nora Ellis", "Moira", "One open question: do we invite self-serve teams into the second cohort, or keep it to the assisted segment? I’ll bring the cohort breakdown to Thursday’s review."],
+  ["Priya Shah", "Karen", "I’ll send the updated customer note to the pilot group after the Tuesday check. Let’s leave the broader announcement on hold."],
+  ["Maya Chen", "Samantha", "We have it. Tuesday is the ten percent pilot. Thursday is the expansion decision, and it depends on the numbers."]
+]
