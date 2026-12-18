@@ -13,7 +13,7 @@ npm test
 npm run build
 ```
 
-The build writes a static site to `dist/`. Publish the contents of `dist/` at the root of a GitHub Pages project site. The Vite base is relative, including the media and transcript asset URLs. A link such as `/relaynote/?clip=launch-review.t4` loads the same entry point and needs no server rewrite. No deployment is configured.
+The GitHub Pages release is published from the root of the `gh-pages` branch, with the contents of `dist/` and a `.nojekyll` file. Vite uses a relative base for the media and transcript assets. A link such as `/relaynote-8x/?clip=launch-review.t4` loads the same entry point and needs no server rewrite. [Intended live site](https://shi1720.github.io/relaynote-8x/)
 
 ## Review, find, and share
 
@@ -34,7 +34,7 @@ Import recaps are deterministic and extractive. For example, the Executive recap
 
 | Meeting | Provenance |
 | --- | --- |
-| Product launch review | Original fictional script in `src/data/launch-script.json` with four synthesized voices. The local macOS `say` service produced empty clips in this sandbox, so the checked-in recording uses eSpeak NG. The generator calculates each turn boundary and waveform from the assembled PCM and verifies the encoded duration with `ffprobe`. The MP3 is approximately 89 seconds and 533 KB. |
+| Product launch review | Original fictional script in `src/data/launch-script.json` with four eSpeak NG voices. The generator calculates each turn boundary and waveform from the assembled PCM and verifies the encoded duration with `ffprobe`. The MP3 is approximately 89 seconds and 533 KB. |
 | Design handoff | Original fictional transcript with sample timestamps. Transcript only. |
 | Speech recognition research | Berkeley ICSI Meeting Corpus session Bmr019, drawn from the staged MRT. The published edition has 1,652 spoken turns across almost an hour, with nine generic speaker labels and original timing. It excludes participant metadata, participant codes, markup annotations, non-speech-only turns, and lines matching the extraction script's explicit private-content patterns. Transcript only because the staged preview's alignment could not be verified. |
 
@@ -42,7 +42,7 @@ Bmr019 is adapted from the [Berkeley ICSI Meeting Corpus](https://groups.inf.ed.
 
 The build includes the attributions for its inline [Lucide icons](public/NOTICE.md).
 
-Run `python3 tools/generate-launch-audio.py --engine espeak` to regenerate the shipped demo asset with eSpeak NG, FFmpeg, and ffprobe. Use the default `say` engine on macOS with working system voices. Run `python3 tools/extract-icsi.py` when the assignment's staged archive is available. The raw corpus and preview recordings are not part of the site.
+Run `python3 tools/generate-launch-audio.py` to regenerate the shipped demo asset with eSpeak NG, FFmpeg, and ffprobe. Run `python3 tools/extract-icsi.py` when the assignment's staged archive is available. The raw corpus and preview recordings are not part of the site.
 
 ## Product recon and scope
 
@@ -50,4 +50,6 @@ The assignment recon reviewed Fathom's official overview and Help Center for rep
 
 Relaynote uses seeded recordings and text files as its inputs. The import and recap functions run locally in `src/model.js` using word-pattern rules and verbatim excerpts. There is no backend capture, calendar integration, live transcription, LLM call, or secret configuration. The demo recording is synthetic and the app does not transcribe uploaded audio.
 
-`npm test` exercises import and extraction, timestamp and clip URL parsing, search across the full corpus, local persistence, and published asset integrity. The production build was verified. The sandbox blocked localhost binding, so a browser smoke check was not performed.
+`npm test` exercises import and extraction, timestamp and clip URL parsing, search across the full corpus, local persistence, and published asset integrity. The production build was verified.
+
+Independent Chrome smoke checks verified switching recap templates, jumping to a source at 23.272 seconds, audio playback, opening a shared clip, finding a long-call source at 32:41, and importing a local transcript with recap templates and confirming it persisted after reload. Chrome reported zero console errors during those checks.

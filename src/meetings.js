@@ -11,7 +11,7 @@ export const launch = {
   recap: {
     executive: {
       summary: 'The team approved a 10% rollout of the new onboarding on Tuesday. Expansion depends on two days of at least 90% onboarding completion, with a go/no-go review on Thursday.',
-      context: 'Pilot completion is at 88%. A mobile workspace invite fix and a rollback plan are in place for the next review.',
+      context: 'Pilot completion is at 88%. The mobile invite fix is planned for Monday at noon, and the team agreed to keep the old onboarding available for rollback through Thursday.',
     },
     product: {
       summary: 'The workspace invite step on mobile is the main onboarding drop-off. The team will ship the fix Monday, monitor invite errors during the Tuesday pilot, and assess whether self-serve teams should join the next cohort.',
@@ -24,7 +24,7 @@ export const launch = {
     ],
     actions: [
       { title: 'Ship the mobile invite fix', detail: 'Add invite errors to the rollout dashboard.', owner: 'Leo Park', due: 'Mon, noon', source: 't5' },
-      { title: 'Run the go/no-go review', detail: 'Bring the self-serve cohort breakdown.', owner: 'Nora Ellis', due: 'Thu', source: 't6' },
+      { title: 'Run the go/no-go review', detail: 'Review onboarding completion, invite errors, and the number of new workspaces in the cohort.', owner: 'Nora Ellis', due: 'Thu', source: 't6' },
       { title: 'Update the on-call runbook', detail: 'Add the 2% invite-error pause threshold.', owner: 'Priya Shah', due: 'Before Tue', source: 't7' },
       { title: 'Send the pilot customer note', detail: 'Hold the broader announcement.', owner: 'Priya Shah', due: 'After Tue check', source: 't10' },
     ],

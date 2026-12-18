@@ -1,7 +1,6 @@
-"""Generate the fictional Relaynote recording using local voices and FFmpeg."""
+"""Generate the fictional Relaynote recording using eSpeak NG and FFmpeg."""
 
 import array
-import argparse
 import json
 import subprocess
 import sys
@@ -13,7 +12,7 @@ MEDIA = ROOT / "public" / "media"
 DATA = ROOT / "src" / "data"
 SAMPLE_RATE = 24000
 GAP_SECONDS = 0.24
-FALLBACK_VOICES = {
+ESPEAK_VOICES = {
     "Samantha": ("en-us+f2", "168", "52"),
     "Daniel": ("en-gb+m3", "171", "42"),
     "Karen": ("en-us+f4", "161", "60"),
@@ -26,25 +25,19 @@ def run(*args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--engine", choices=("say", "espeak"), default="say")
-    engine = parser.parse_args().engine
     MEDIA.mkdir(parents=True, exist_ok=True)
     script = json.loads((DATA / "launch-script.json").read_text())
     turns = []
     samples = bytearray()
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
-        clip = Path(tmp) / ("voice.aiff" if engine == "say" else "voice.wav")
+        clip = Path(tmp) / "voice.wav"
         for index, (speaker, voice, speech) in enumerate(script, start=1):
-            if engine == "say":
-                run("say", "-v", voice, "-r", "183", "-o", str(clip), speech)
-            else:
-                variant, rate, pitch = FALLBACK_VOICES[voice]
-                run("espeak-ng", "-v", variant, "-s", rate, "-p", pitch, "-w", str(clip), speech)
+            variant, rate, pitch = ESPEAK_VOICES[voice]
+            run("espeak-ng", "-v", variant, "-s", rate, "-p", pitch, "-w", str(clip), speech)
             pcm = run("ffmpeg", "-loglevel", "error", "-i", str(clip),
                       "-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "s16le", "-")
             if len(pcm) < SAMPLE_RATE or not any(pcm):
-                raise RuntimeError(f"{engine} produced no usable speech for turn {index}")
+                raise RuntimeError(f"eSpeak NG produced no usable speech for turn {index}")
             start = len(samples) / (2 * SAMPLE_RATE)
             samples.extend(pcm)
             end = len(samples) / (2 * SAMPLE_RATE)
