@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 tools/capture_turn.py"}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "python3 tools/capture_turn.py"}]}]
+  }
+}
